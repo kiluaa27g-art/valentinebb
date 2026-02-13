@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy valentines dayyy💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Montserrat',sans-serif;
+background:linear-gradient(to bottom,#ffd6e8,#ffc2e2,#ffb3d9);
+color:#c2185b;
+text-align:center;
+overflow-x:hidden;
+}
+
+.section{
+min-height:100vh;
+padding:40px 20px;
+display:none;
+animation:fade 0.6s ease-in-out;
+}
+.active{display:block;}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+h1{font-size:26px;font-weight:700;}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:#ff4fa3;
+color:white;
+font-weight:600;
+margin:15px;
+box-shadow:0 5px 15px rgba(255,105,180,0.4);
+cursor:pointer;
+transition:0.3s;
+}
+button:hover{transform:scale(1.05);}
+
+/* Notebook */
+.note{
+background:white;
+width:90%;
+margin:20px auto;
+padding:20px;
+border-radius:20px;
+box-shadow:0 5px 20px rgba(255,105,180,0.2);
+background-image: repeating-linear-gradient(
+to bottom,
+#ffffff,
+#ffffff 28px,
+#ffd6e8 29px
+);
+line-height:30px;
+text-align:left;
+min-height:120px;
+}
+
+/* Envelope */
+.envelope{
+width:200px;
+height:120px;
+background:#ff4fa3;
+margin:30px auto;
+position:relative;
+border-radius:10px;
+cursor:pointer;
+}
+.flap{
+width:200px;
+height:100px;
+background:#ff85c1;
+position:absolute;
+top:0;
+left:0;
+clip-path: polygon(0 0, 50% 60%, 100% 0);
+transition:0.6s;
+}
+.open .flap{
+transform:rotateX(180deg);
+transform-origin:top;
+}
+
+/* Gallery */
+.gallery{
+height:70vh;
+overflow-y:auto;
+scroll-snap-type:y mandatory;
+padding:20px 10px;
+}
+.gallery img{
+width:85%;
+margin:30px auto;
+display:block;
+border-radius:20px;
+box-shadow:0 8px 20px rgba(0,0,0,0.15);
+scroll-snap-align:center;
+opacity:0;
+transform:translateY(40px);
+transition:0.6s;
+}
+.gallery img.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* Surprise */
+#surpriseBox{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+background:linear-gradient(to bottom,#ffc2e2,#ff9ed2);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+opacity:0;
+pointer-events:none;
+transition:0.5s;
+z-index:9999;
+}
+
+.surpriseImg{
+width:200px;
+border-radius:20px;
+margin:20px 0;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+animation:floatPic 3s ease-in-out infinite;
+}
+
+@keyframes floatPic{
+0%{transform:translateY(0px);}
+50%{transform:translateY(-12px);}
+100%{transform:translateY(0px);}
+}
+
+@keyframes burst{
+from{transform:scale(0); opacity:1;}
+to{transform:scale(2); opacity:0;}
+}
+
+.goalBox{
+background:white;
+padding:15px;
+margin:15px auto;
+border-radius:15px;
+width:90%;
+box-shadow:0 5px 15px rgba(255,105,180,0.2);
+}
+
+<audio controls>
+  <source src="voice.m4a" type="audio/mp4">
+</audio>a
+#voiceAudio {
+  margin-top:10px;
+  border-radius:10px;
+  box-shadow:0 5px 15px rgba(255,105,180,0.3);
+  transition: transform 0.3s;
+}
+
+#voiceAudio.pop {
+  animation:popAudio 0.6s ease forwards;
+}
+
+@keyframes popAudio {
+  0% {transform: scale(0);}
+  50% {transform: scale(1.2) rotate(-5deg);}
+  70% {transform: scale(1) rotate(5deg);}
+  100% {transform: scale(1) rotate(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 1 -->
+<div class="section active" id="s1">
+<h1>Will You Be My Valentine? 💖</h1>
+<button onclick="yesClick()">YES 💗</button>
+</div>
+
+<!-- 2 -->
+<div class="section" id="s2">
+<h1>open it💕</h1>
+<div class="note">bas kai nahi aevu j kevu chhe ke thankyouuu so muchh mari life ma entry marva.. thankyou ae person banva je mne kyarey replace nahi kare and i promise ke me kyarey aevu kai nai karu jenathi tu hurt thayy🫶🏻😭 </div>
+<button onclick="show(3)">Next ➜</button>
+</div>
+
+<!-- 3 -->
+<div class="section" id="s3">
+<h1>Tap 3 Times To Unlock 🔒</h1>
+<button onclick="unlock()">Tap Me</button>
+</div>
+
+<!-- 4 -->
+<div class="section" id="s4">
+<h1>Secret Letter 💌</h1>
+
+<div class="envelope" id="env" onclick="openLetter()">
+<div class="flap"></div>
+</div>
+
+<div class="note" id="letter" style="display:none;"></div>
+
+<button onclick="show(5)">Next ➜</button>
+</div>
+
+<!-- 5 -->
+<div class="section" id="s5">
+<h1>Our Memories 📸</h1>
+<div class="gallery"> scroll kar
+<img src="pic1.jpg">hihi the best navratri 
+<img src="pigallery"
+<img src="pic3.jpg">
+<img src="pic4.jpg">
+<img src="pic5.jpg">
+<img src="pic6.jpg">
+<img src="pic7.jpg">
+<img src="pic8.jpg">
+<img src="pic9.jpg">
+</div>
+<button onclick="show(6)">Next ➜</button>
+</div>
+
+<!-- 6 -->
+<div class="section" id="s6">
+<h1>Okay But Honestly 💖</h1>
+<div class="goalBox">You’ve seen my good days.</div>
+<div class="goalBox">You’ve seen my overthinking days.</div>
+<div class="goalBox">And you still stayed.i lovee youu</div>
+<button onclick="showSurprise()">One Last Thing 🎁</button>
+</div>
+
+<!-- Surprise -->
+<div id="surpriseBox">
+<h1>Surpriseeee 💗</h1>
+
+<img src="surprise.jpg" class="surpriseImg">
+
+<p>Wear earphones 🎧</p>
+
+<audio id="voiceAudio" controls>
+  <source src="voice.mp3" type="audio/mpeg">
+</audio>
+
+<p style="max-width:80%;font-size:18px;">
+1.6 years ago, I didn’t know you would become my comfort place.  
+But you did.  
+And I’m really grateful it’s you.🫶🏻
+</p>
+
+<button onclick="closeSurprise()">Close</button>
+</div>
+
+<script>
+function show(num){
+document.querySelectorAll(".section").forEach(sec=>sec.classList.remove("active"));
+document.getElementById("s"+num).classList.add("active");
+window.scrollTo(0,0);
+}
+
+function yesClick(){
+for(let i=0;i<20;i++){
+let heart=document.createElement("div");
+heart.innerHTML="💖";
+heart.style.position="fixed";
+heart.style.left=Math.random()*100+"vw";
+heart.style.top=Math.random()*100+"vh";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+heart.style.animation="burst 1.5s ease forwards";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),1500);
+}
+setTimeout(()=>show(2),600);
+}
+
+let count=0;
+function unlock(){
+count++;
+if(count===3){show(4);}
+}
+
+let message=" 1.6 years pehla vicharyu natu ke aa ek bandar mari life nu bau moto part bani jase😭thanks forr being my bestt friend andd i hope aapdu relationship aavu jj rahe always THU THU THU NO NAZARRR🧿🧿🧿🧿🫶🏻🫶🏻💖";
+let i=0;
+
+function openLetter(){
+document.getElementById("env").classList.add("open");
+let letter=document.getElementById("letter");
+letter.style.display="block";
+letter.innerHTML="";
+i=0;
+typeWriter();
+}
+
+function typeWriter(){
+if(i<message.length){
+document.getElementById("letter").innerHTML+=message.charAt(i);
+i++;
+setTimeout(typeWriter,40);
+}
+}
+
+let gallery=document.querySelector(".gallery");
+let images=document.querySelectorAll(".gallery img");
+
+gallery.addEventListener("scroll",()=>{
+let trigger=gallery.clientHeight*0.85;
+images.forEach(img=>{
+let top=img.getBoundingClientRect().top;
+if(top<trigger){img.classList.add("show");}
+});
+});
+
+function showSurprise(){
+let box=document.getElementById("surpriseBox");
+box.style.opacity="1";
+box.style.pointerEvents="all";
+
+// Hearts flying
+for(let i=0;i<25;i++){
+let heart=document.createElement("div");
+heart.innerHTML="💗";
+heart.style.position="fixed";
+heart.style.left=Math.random()*100+"vw";
+heart.style.top=Math.random()*100+"vh";
+heart.style.fontSize=(Math.random()*25+15)+"px";
+heart.style.animation="burst 2s ease forwards";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),2000);
+}
+
+// Pop animation for audio
+let audio = document.getElementById("voiceAudio");
+audio.classList.remove("pop"); // reset
+void audio.offsetWidth; // trigger reflow
+audio.classList.add("pop");
+}
+
+function closeSurprise(){
+let box=document.getElementById("surpriseBox");
+box.style.opacity="0";
+box.style.pointerEvents="none";
+}
+</script>
+
+</body>
+</html>
